@@ -1,0 +1,19 @@
+{
+  "name": "clipup-telegram-miniapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CLIPUP Telegram bot launcher and Mini App demo",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "check": "node --check bot.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "grammy": "^1.48.1"
+  }
+}

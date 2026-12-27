@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090910" />
+  <meta name="description" content="CLIPUP — personal care, style inspiration, food education and learning challenges." />
+  <title>CLIPUP — Personal Growth Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="CLIPUP home" data-nav="home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-word">CLIPUP<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="beta-pill"><i></i> BETA</span>
+        <button class="icon-button" id="notificationsBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="appMain" tabindex="-1">
+      <section class="view active" id="view-home" aria-label="Home">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL GROWTH SPACE</p>
+            <h1>Good evening<span class="accent">.</span></h1>
+            <p class="muted">Build routines that work for you.</p>
+          </div>
+          <div class="avatar-orb" aria-hidden="true"><span> C </span></div>
+        </div>
+
+        <section class="xp-card panel">
+          <div class="xp-card-top">
+            <div>
+              <p class="eyebrow">YOUR CLIPUP PROGRESS</p>
+              <div class="xp-number"><strong id="xpValue">120</strong><span>XP</span></div>
+              <p class="muted small">Level <b id="levelValue">1</b> · Explorer</p>
+            </div>
+            <div class="xp-icon" aria-hidden="true">✦</div>
+          </div>
+          <div class="progress-track"><span id="xpProgress" style="width:60%"></span></div>
+          <div class="progress-meta"><span>Next level</span><span><b id="xpToNext">120</b> / 200 XP</span></div>
+        </section>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR TOOLKIT</p><h2>Explore CLIPUP</h2></div><span class="live-tag"><i></i> 5 MODULES</span></div>
+        <div class="module-grid">
+          <button class="module-card module-style" data-nav="style">
+            <span class="module-icon">✧</span><span class="module-title">Style Studio</span><span class="module-copy">Hair & personal style ideas</span><span class="module-arrow">↗</span>
+          </button>
+          <button class="module-card module-care" data-nav="care">
+            <span class="module-icon">◉</span><span class="module-title">Care Guide</span><span class="module-copy">Skin & hair care basics</span><span class="module-arrow">↗</span>
+          </button>
+          <button class="module-card module-food" data-nav="food">
+            <span class="module-icon">⌁</span><span class="module-title">Food Lens</span><span class="module-copy">Explore food ingredients</span><span class="module-arrow">↗</span>
+          </button>
+          <button class="module-card module-routine" data-nav="routine">
+            <span class="module-icon">◷</span><span class="module-title">Daily Routine</span><span class="module-copy">Small habits, steady progress</span><span class="module-arrow">↗</span>
+          </button>
+        </div>
+
+        <section class="assistant-card panel">
+          <div class="assistant-glow"></div>
+          <div class="assistant-content">
+            <span class="ai-label"><span>✦</span> CLIPUP AI</span>
+            <h2>Your personal<br />learning assistant.</h2>
+            <p>Get clear, practical guidance on style, care and everyday wellness.</p>
+            <button class="button button-secondary" data-nav="care">Explore guides <span>→</span></button>
+          </div>
+          <div class="assistant-orbit" aria-hidden="true"><span>✦</span></div>
+        </section>
+
+        <section class="challenge-card panel">
+          <div class="challenge-head"><div><p class="eyebrow">THIS WEEK</p><h2>7-Day Care Reset</h2></div><span class="challenge-symbol">✷</span></div>
+          <p class="muted">A simple learning challenge: discover one useful care habit each day.</p>
+          <div class="challenge-bottom"><div class="mini-avatars"><span>A</span><span>M</span><span>+</span></div><span class="muted tiny">Community challenge</span><button class="text-button" id="joinChallengeBtn">Join challenge <b>→</b></button></div>
+          <p class="joined-note hidden" id="joinedNote">You're in. Your challenge progress is saved on this device.</p>
+        </section>
+
+        <section class="ranking-preview">
+          <div class="section-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Asia Ranking</h2></div><button class="text-button" data-nav="ranking">View all →</button></div>
+          <div id="homeRanking" class="ranking-list"></div>
+          <p class="tiny muted demo-note">Demo profiles for layout preview. Real rankings need a secure shared backend.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-style" aria-label="Style Studio">
+        <div class="page-intro"><p class="eyebrow">EXPLORE YOUR EXPRESSION</p><h1>Style Studio<span class="accent">.</span></h1><p class="muted">Find inspiration. Choose what feels like you.</p></div>
+        <div class="style-hero panel"><div><span class="ai-label">STYLE EDITION · 01</span><h2>Make it<br />your own.</h2><p>Browse hairstyle and outfit inspiration without ratings or comparisons.</p></div><div class="style-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-star">✦</span></div></div>
+        <div class="section-heading"><div><p class="eyebrow">PICK A DIRECTION</p><h2>What are you exploring?</h2></div></div>
+        <div class="choice-grid" id="styleChoices">
+          <button class="choice-card selected" data-style="Natural curls"><span class="choice-art curls-art">〰</span><b>Natural curls</b><small>Texture & care ideas</small></button>
+          <button class="choice-card" data-style="Classic looks"><span class="choice-art classic-art">◌</span><b>Classic looks</b><small>Timeless inspiration</small></button>
+          <button class="choice-card" data-style="Modern casual"><span class="choice-art casual-art">✧</span><b>Modern casual</b><small>Everyday combinations</small></button>
+          <button class="choice-card" data-style="Minimal style"><span class="choice-art minimal-art">▱</span><b>Minimal style</b><small>Simple outfit ideas</small></button>
+        </div>
+        <div class="panel info-panel"><div class="info-icon">✦</div><div><b id="styleSelectedTitle">Natural curls</b><p class="muted small" id="styleSelectedCopy">Explore ways to care for natural texture and browse hairstyle inspiration.</p></div></div>
+        <div class="notice"><span>ⓘ</span><p>Style suggestions are inspiration, not a judgement of your face or appearance. This prototype does not scan or score faces.</p></div>
+      </section>
+
+      <section class="view" id="view-care" aria-label="Care Guide">
+        <div class="page-intro"><p class="eyebrow">SIMPLE, TRUSTWORTHY BASICS</p><h1>Care Guide<span class="accent">.</span></h1><p class="muted">Learn routines you can adapt to your own needs.</p></div>
+        <div class="care-feature panel"><div class="care-feature-art"><span>✧</span></div><div class="care-feature-copy"><span class="ai-label">THE BASICS</span><h2>Consistency over complexity.</h2><p class="muted small">You don't need a complicated routine to learn good everyday habits.</p></div></div>
+        <div class="guide-list">
+          <article class="guide-item panel"><div class="guide-icon purple">◉</div><div class="guide-text"><h3>Skin care basics</h3><p class="muted small">Gentle cleansing, moisturising and sun protection.</p><button class="inline-link" data-guide="skin">Read guide →</button></div><span class="guide-index">01</span></article>
+          <article class="guide-item panel"><div class="guide-icon blue">〰</div><div class="guide-text"><h3>Hair care basics</h3><p class="muted small">Washing, conditioning and caring for different hair textures.</p><button class="inline-link" data-guide="hair">Read guide →</button></div><span class="guide-index">02</span></article>
+          <article class="guide-item panel"><div class="guide-icon gold">☼</div><div class="guide-text"><h3>Everyday wellbeing</h3><p class="muted small">Sleep, hydration, breaks and regular routines.</p><button class="inline-link" data-guide="wellbeing">Read guide →</button></div><span class="guide-index">03</span></article>
+        </div>
+        <div class="notice"><span>ⓘ</span><p>Educational content only. It does not diagnose skin or hair conditions or replace advice from a qualified professional.</p></div>
+      </section>
+
+      <section class="view" id="view-food" aria-label="Food Lens">
+        <div class="page-intro"><p class="eyebrow">LEARN WHAT'S ON YOUR PLATE</p><h1>Food Lens<span class="accent">.</span></h1><p class="muted">Explore foods, ingredients and balanced meal ideas.</p></div>
+        <div class="upload-panel panel">
+          <div class="upload-icon">⌁</div><h2>Food photo preview</h2><p class="muted small">Choose a food photo to preview it on this device.</p>
+          <label class="button button-primary upload-button" for="foodPhotoInput">Choose a photo <span>＋</span></label>
+          <input id="foodPhotoInput" type="file" accept="image/*" hidden />
+          <div class="photo-preview hidden" id="foodPhotoPreview"><img id="foodPreviewImage" alt="Your selected food photo preview" /><button class="remove-photo" id="removeFoodPhoto" aria-label="Remove photo">×</button></div>
+          <p class="tiny muted upload-status" id="foodUploadStatus">Preview only — the photo is not uploaded or analysed.</p>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">FOOD EXPLORER</p><h2>Explore a meal</h2></div></div>
+        <div class="food-options" id="foodOptions">
+          <button class="food-option selected" data-food="balanced"><span class="food-emoji">🥗</span><span><b>Balanced plate</b><small>Vegetables, grains & protein</small></span><span class="option-arrow">→</span></button>
+          <button class="food-option" data-food="fruit"><span class="food-emoji">🍓</span><span><b>Fruit bowl</b><small>Fruit, fibre & variety</small></span><span class="option-arrow">→</span></button>
+          <button class="food-option" data-food="soup"><span class="food-emoji">🍲</span><span><b>Vegetable soup</b><small>Vegetables and fluids</small></span><span class="option-arrow">→</span></button>
+        </div>
+        <div class="food-facts panel" id="foodFacts"><span class="ai-label">FOOD NOTES</span><h3 id="foodFactTitle">A balanced plate</h3><p class="muted small" id="foodFactCopy">A mix of vegetables, grains and a protein source can offer a range of nutrients. Different foods contribute different things to a varied eating pattern.</p></div>
+        <div class="notice"><span>ⓘ</span><p>Photo recognition is not connected in this first prototype. No calorie target, calorie counter or weight-loss feature is included.</p></div>
+      </section>
+
+      <section class="view" id="view-routine" aria-label="Daily Routine">
+        <div class="page-intro"><p class="eyebrow">SMALL STEPS, EVERY DAY</p><h1>Daily Routine<span class="accent">.</span></h1><p class="muted">Track simple habits that support your wellbeing.</p></div>
+        <div class="routine-summary panel"><div><p class="eyebrow">TODAY'S CHECKLIST</p><h2><span id="routineCount">0</span><small> / 4 completed</small></h2></div><div class="routine-circle" id="routineCircle"><span id="routinePercent">0%</span></div></div>
+        <div class="routine-list" id="routineList">
+          <label class="routine-item panel"><input type="checkbox" data-task="Morning hygiene" /><span class="check-custom"></span><span class="routine-copy"><b>Morning hygiene</b><small>Start your day with a simple care routine.</small></span><span class="routine-xp">+5 XP</span></label>
+          <label class="routine-item panel"><input type="checkbox" data-task="Learn something" /><span class="check-custom"></span><span class="routine-copy"><b>Learn something new</b><small>Read one short care or style lesson.</small></span><span class="routine-xp">+5 XP</span></label>
+          <label class="routine-item panel"><input type="checkbox" data-task="Take a screen break" /><span class="check-custom"></span><span class="routine-copy"><b>Take a screen break</b><small>Step away from your screen for a while.</small></span><span class="routine-xp">+5 XP</span></label>
+          <label class="routine-item panel"><input type="checkbox" data-task="Wind down" /><span class="check-custom"></span><span class="routine-copy"><b>Wind down</b><small>Make time for a calm bedtime routine.</small></span><span class="routine-xp">+5 XP</span></label>
+        </div>
+      </section>
+
+      <section class="view" id="view-ranking" aria-label="Asia Ranking">
+        <div class="page-intro"><p class="eyebrow">COMMUNITY PROGRESS</p><h1>Asia Ranking<span class="accent">.</span></h1><p class="muted">A friendly leaderboard based on learning and challenge participation.</p></div>
+        <div class="ranking-hero panel"><div class="ranking-crown">✦</div><p class="eyebrow">WEEKLY COMMUNITY</p><h2>Grow together.</h2><p class="muted small">Earn XP by completing lessons and wellbeing challenges — not by comparing appearances.</p></div>
+        <div class="ranking-tabs"><button class="rank-tab selected">Asia</button><button class="rank-tab" disabled title="Country rankings will be added later">Country · soon</button><button class="rank-tab" disabled title="Weekly history will be added later">History · soon</button></div>
+        <div class="ranking-list full-ranking" id="fullRanking"></div>
+        <p class="tiny muted demo-note">All names and scores shown here are sample data. A real shared ranking requires a backend and verified accounts.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-nav="home"><span class="nav-icon">⌂</span><small>Home</small></button>
+      <button class="nav-item" data-nav="style"><span class="nav-icon">✧</span><small>Style</small></button>
+      <button class="nav-item" data-nav="food"><span class="nav-icon">⌁</span><small>Food</small></button>
+      <button class="nav-item" data-nav="care"><span class="nav-icon">◉</span><small>Care</small></button>
+      <button class="nav-item" data-nav="ranking"><span class="nav-icon">♜</span><small>Ranking</small></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="guide-dialog" id="guideDialog"><div class="dialog-head"><span class="ai-label">CLIPUP LEARN</span><button class="icon-button dialog-close" id="closeGuide" aria-label="Close">×</button></div><h2 id="guideTitle"></h2><div id="guideBody" class="dialog-body"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+CLIPUP TELEGRAM STARTER
+
+1) Papkani GitHub repository'ga yuklang.
+2) Node.js hostingga deploy qiling (npm install / npm start).
+3) Hostingda BOT_TOKEN va WEBAPP_URL environment variable'larini kiriting.
+4) @BotFather orqali /newbot bilan bot yarating.
+5) Bot username'ini Telegram'da oching va /start yuboring.
+6) Open CLIPUP tugmasini bosing.
+
+Tokenni hech kimga, shu jumladan ChatGPT chatiga ham yubormang.
+Batafsil qadamlar README_UZ.md faylida.
